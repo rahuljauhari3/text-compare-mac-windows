@@ -340,3 +340,63 @@ dialog button {
     margin: 0;
   }
 }
+aside,
+.compact header,
+.compact .open,
+.compact .file,
+.compact #only,
+.compact footer {
+  display: none;
+}
+.compact aside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.compact .brand {
+  font-size: 15px;
+  gap: 9px;
+}
+.compact #expand {
+  background: #495ad2;
+  color: white;
+  padding: 7px 13px;
+}
+.compact nav {
+  height: 40px;
+  font-size: 12px;
+  padding: 0 12px;
+  gap: 4px;
+}
+.compact #prev,
+.compact #next {
+  padding: 3px;
+}
+.compact .bar {
+  height: 43px;
+}
+.compact .bar strong {
+  flex: 1;
+}
+.compact #swap {
+  top: 6px;
+}
+.compact #review {
+  inset: 43px 15px 0 0;
+}
+.compact .cm-editor .cm-scroller {
+  font-size: 12px;
+}
+.compact .cm-editor .cm-gutters {
+  min-width: 26px;
+}
+.compact .cm-editor .cm-line {
+  padding: 0 5px;
+}
+.compact .cm-placeholder {
+  font:
+    12px -apple-system,
+    sans-serif;
+}
