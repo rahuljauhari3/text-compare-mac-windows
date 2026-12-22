@@ -1,19 +1,36 @@
 {
   "name": "text-compare",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cross-platform desktop app for comparing two text files with a modern, interactive UI and dark/light mode",
   "main": "main.js",
   "author": "",
   "license": "MIT",
   "scripts": {
-    "start": "electron .",
-    "build:mac": "npx electron-packager . \"Text Compare\" --platform=darwin --arch=arm64,x64 --out=out --overwrite",
-    "build:win": "npx electron-packager . \"Text Compare\" --platform=win32 --arch=x64,ia32 --out=out --overwrite",
-    "build:win64": "npx electron-packager . \"Text Compare\" --platform=win32 --arch=x64 --out=out --overwrite",
-    "build:win32": "npx electron-packager . \"Text Compare\" --platform=win32 --arch=ia32 --out=out --overwrite"
+    "start": "npm run bundle && electron .",
+    "build:mac": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=darwin --arch=arm64,x64 --out=out --overwrite --no-prune",
+    "build:win": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=win32 --arch=x64,ia32 --out=out --overwrite --no-prune",
+    "build:win64": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=win32 --arch=x64 --out=out --overwrite --no-prune",
+    "build:win32": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=win32 --arch=ia32 --out=out --overwrite --no-prune",
+    "bundle": "esbuild renderer.js worker.js --bundle --outdir=dist --legal-comments=eof",
+    "test": "node --test engine.test.js",
+    "build:arm": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=darwin --arch=arm64 --out=out --overwrite --no-prune"
   },
   "devDependencies": {
-    "electron": "^30.0.0",
-    "electron-packager": "^17.1.2"
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@electron/packager": "^20.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "diff": "^9.0.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.94.0",
+    "prettier": "^3.10.3"
   }
 }

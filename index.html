@@ -1,83 +1,81 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Text Compare</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="app-header">
-    <div class="app-title">Text Compare</div>
-    <div class="header-right">
-      <div class="options-control" role="group" aria-label="Diff options">
-        <label class="chk"><input type="checkbox" id="opt-ignore-ws"> Ignore whitespace</label>
-        <label class="chk"><input type="checkbox" id="opt-ignore-case"> Ignore case</label>
-        <div class="segmented small" id="inline-mode">
-          <input type="radio" name="inline" id="inline-word" value="word" checked>
-          <label for="inline-word">Words</label>
-          <input type="radio" name="inline" id="inline-char" value="char">
-          <label for="inline-char">Chars</label>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    />
+    <title>Text Compare</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><i data-lucide="columns-2"></i> Text Compare</div>
+      <div class="segment">
+        <button id="split" class="active">
+          <i data-lucide="columns-2"></i>Side by side</button
+        ><button id="unified"><i data-lucide="rows-2"></i>Unified</button>
       </div>
-      <div class="theme-control" role="group" aria-label="Theme">
-        <div class="segmented" id="theme-segmented">
-          <input type="radio" name="theme" id="theme-system" value="system" checked>
-          <label for="theme-system">System</label>
-          <input type="radio" name="theme" id="theme-light" value="light">
-          <label for="theme-light">Light</label>
-          <input type="radio" name="theme" id="theme-dark" value="dark">
-          <label for="theme-dark">Dark</label>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <section class="controls">
-    <div class="left-controls">
-      <button id="pick-left" class="btn">Open Left…</button>
-      <div class="segmented small" id="mode-left">
-        <input type="radio" name="mode-left" id="mode-left-file" value="file" checked>
-        <label for="mode-left-file">File</label>
-        <input type="radio" name="mode-left" id="mode-left-text" value="text">
-        <label for="mode-left-text">Text</label>
-      </div>
-      <div class="file-path" id="left-path"></div>
-    </div>
-    <div class="right-controls">
-      <button id="pick-right" class="btn">Open Right…</button>
-      <div class="segmented small" id="mode-right">
-        <input type="radio" name="mode-right" id="mode-right-file" value="file" checked>
-        <label for="mode-right-file">File</label>
-        <input type="radio" name="mode-right" id="mode-right-text" value="text">
-        <label for="mode-right-text">Text</label>
-      </div>
-      <div class="file-path" id="right-path"></div>
-    </div>
-  </section>
-
-  <section class="dropzones">
-    <div class="side-panel" id="left-panel">
-      <div class="dropzone" id="left-drop" tabindex="0">
-        <div class="dz-title">Drop left file here or click Open Left</div>
-      </div>
-      <textarea id="left-text" class="text-input" placeholder="Type left text here..."></textarea>
-    </div>
-    <div class="side-panel" id="right-panel">
-      <div class="dropzone" id="right-drop" tabindex="0">
-        <div class="dz-title">Drop right file here or click Open Right</div>
-      </div>
-      <textarea id="right-text" class="text-input" placeholder="Type right text here..."></textarea>
-    </div>
-  </section>
-
-  <main class="diff-container">
-    <div id="diff" class="diff-grid">
-      <div class="placeholder">Choose or drop two files to see differences</div>
-    </div>
-  </main>
-
-  <script src="renderer.js"></script>
-</body>
+      <select id="inlineMode" aria-label="Highlight by">
+        <option value="word">Words</option>
+        <option value="char">Characters</option>
+      </select>
+      <label><input id="optIgnoreWS" type="checkbox" />Ignore whitespace</label>
+      <label><input id="optIgnoreCase" type="checkbox" />Ignore case</label>
+      <div class="space"></div>
+      <select id="themeMode" aria-label="Theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button id="help" title="Keyboard shortcuts">
+        <i data-lucide="keyboard"></i>
+      </button>
+    </header>
+    <nav>
+      <span class="added">+ <b>0</b> added</span
+      ><span class="deleted">− <b>0</b> removed</span
+      ><span class="changed">~ <b>0</b> modified</span>
+      <div class="space"></div>
+      <button id="only"><i data-lucide="list-filter"></i>Changes only</button>
+      <div id="status" role="status">Ready</div>
+      <button id="prev" title="Previous change (Shift F7)">
+        <i data-lucide="chevron-up"></i>
+      </button>
+      <button id="next" title="Next change (F7)">
+        <i data-lucide="chevron-down"></i>
+      </button>
+    </nav>
+    <main>
+      <template>
+        <section>
+          <div class="bar">
+            <strong></strong><span class="file"></span>
+            <button class="open"><i data-lucide="folder-open"></i>Open</button>
+            <button class="copy" title="Copy all text">
+              <i data-lucide="copy"></i>
+            </button>
+            <button class="clear" title="Clear pane">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+          <div class="editor"></div>
+          <footer></footer>
+        </section>
+      </template>
+      <button id="swap" title="Swap sides">
+        <i data-lucide="arrow-left-right"></i>
+      </button>
+      <div id="review" hidden></div>
+      <canvas id="map" title="Jump to a change"></canvas>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <dialog>
+      <h2>Keyboard shortcuts</h2>
+      <pre></pre>
+      <form method="dialog"><button>Done</button></form>
+    </dialog>
+    <script src="dist/renderer.js"></script>
+  </body>
 </html>
-
