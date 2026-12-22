@@ -1,6 +1,6 @@
 {
   "name": "text-compare",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Cross-platform desktop app for comparing two text files with a modern, interactive UI and dark/light mode",
   "main": "main.js",
   "author": "",
@@ -13,7 +13,8 @@
     "build:win32": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=win32 --arch=ia32 --out=out --overwrite --no-prune",
     "bundle": "esbuild renderer.js worker.js --bundle --outdir=dist --legal-comments=eof",
     "test": "node --test engine.test.js",
-    "build:arm": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=darwin --arch=arm64 --out=out --overwrite --no-prune"
+    "build:arm": "npm run bundle && node stage.js && node node_modules/@electron/packager/bin/electron-packager.mjs dist/app --electron-version=45.8.2 \"Text Compare\" --platform=darwin --arch=arm64 --out=out --overwrite --no-prune",
+    "test:menu": "npm run bundle && node stage.js && electron menu.smoke.cjs"
   },
   "devDependencies": {
     "@codemirror/commands": "^6.11.2",

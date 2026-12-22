@@ -1,10 +1,25 @@
-# Text Compare 0.2.0
+# Text Compare 0.3.0
 
 Compare two UTF-8 files or pasted texts locally. Type directly in either pane, drag in a file, or click Open. Files can have different extensions. Copy an edited pane before closing the window. Edits stay in memory and original files are never overwritten.
 
 Side by side is editable. Unified is a read-only review. Changes only hides matching sections. The overview at the right jumps to the nearest change. Counts pair removed and added lines within each contiguous change as modifications. Navigation moves by contiguous change. Ignore whitespace ignores whitespace within each line. Line endings are normalized to LF.
 
 File imports accept up to 16 MiB each. Very large comparisons may hit a time or edit limit. Unified switches to Changes only above 40,000 combined lines. Very long or extensively changed lines use line highlighting only.
+
+## macOS menu bar
+
+The Dock and menu bar stay available when you close the last window. Quit with Command Q. Launch at Login is optional. Recent Comparisons lists up to eight open windows, most recently focused first. Closing a window discards its contents.
+
+| Global shortcut | Action |
+| --- | --- |
+| Option Shift D | Toggle Quick Compare |
+| Option Shift 1 | Capture clipboard text as the original |
+| Option Shift 2 | Compare the current clipboard against the capture in a new window |
+| Option Shift F | Choose two files together or one at a time |
+
+Use Global Shortcuts in the menu bar to change the modifier pair or turn shortcuts off. Unavailable shortcuts are labeled. Command N opens a fresh comparison inside the app.
+
+The arrows indicate readiness, a clipboard indicates a pending capture, and a check or unequal sign reflects the comparison result. Clipboard reads happen only on request. The pending capture is released after use, replacement, clearing or quitting. A comparison window keeps its own copy. Quick Compare keeps its contents when hidden with Escape or a click outside. It compares exactly, while the full editor applies your saved filters. Open Full copies both panes into a new window.
 
 ## Shortcuts
 

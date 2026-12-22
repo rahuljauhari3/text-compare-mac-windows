@@ -3,6 +3,7 @@ const pkg = require("./package.json");
 fs.mkdirSync("dist/app/dist", { recursive: true });
 for (const file of [
   "main.js",
+  "menubar.js",
   "preload.js",
   "index.html",
   "style.css",

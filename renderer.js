@@ -48,6 +48,8 @@ let groups = [],
   worker,
   notice,
   ready = false;
+const compact = new URLSearchParams(location.search).has("quick");
+document.body.classList.toggle("compact", compact);
 const panes = [];
 function notify(s) {
   clearTimeout(notice);
@@ -289,6 +291,13 @@ function finish({ groups: result = [], stats = [0, 0, 0], error }) {
     notify(error);
     unified = only = false;
   }
+  window.api.status(
+    error || texts().every((t) => !t)
+      ? "ready"
+      : groups.length
+        ? "different"
+        : "same",
+  );
   ready = true;
   $("#prev").disabled = $("#next").disabled = !groups.length;
   show();
@@ -494,3 +503,27 @@ system.onchange = theme;
 theme();
 schedule();
 panes[0].view.focus();
+
+window.api.onPair((pair) => {
+  pair.forEach(({ text, name }, i) => load(panes[i], text, name));
+});
+if (compact) {
+  document.title = "Quick Compare";
+  $("#reset").onclick = () => {
+    panes.forEach((p) => load(p, ""));
+    panes[0].view.focus();
+  };
+  $("#expand").onclick = () => window.api.expand(texts());
+  $("#dismiss").onclick = () => window.api.hide();
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") window.api.hide();
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === "themeMode") {
+      $("#themeMode").value = e.newValue;
+      theme();
+    }
+  });
+  for (const id of ["optIgnoreWS", "optIgnoreCase"])
+    $("#" + id).checked = false;
+}
