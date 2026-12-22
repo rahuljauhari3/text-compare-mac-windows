@@ -41,7 +41,7 @@ if exist out (
 
 REM Build for both 64-bit and 32-bit
 echo Building 64-bit version...
-call npx electron-packager . "Text Compare" --platform=win32 --arch=x64 --out=out --overwrite
+call npm run build:win64
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: Failed to build 64-bit version.
     pause
@@ -50,7 +50,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo Building 32-bit version...
-call npx electron-packager . "Text Compare" --platform=win32 --arch=ia32 --out=out --overwrite
+call npm run build:win32
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: Failed to build 32-bit version.
     pause
